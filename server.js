@@ -230,6 +230,87 @@ function route(req, res) {
     ).all());
   }
 
+  if (method === "GET" && p === "/api/returns") {
+  return send(res, 200, db.prepare(
+    "SELECT * FROM returns ORDER BY id DESC LIMIT 500"
+  ).all());
+}
+
+const itemsMatch = p.match(/^\/api\/sales\/(\d+)\/items$/);
+
+if (method === "GET" && itemsMatch) {
+  return send(res, 200, db.prepare(
+    "SELECT * FROM sale_items WHERE sale_id=?"
+  ).all(Number(itemsMatch[1])));
+}
+
+if (method === "POST" && p === "/api/returns") {
+  return getBody(req).then(b => {
+    try {
+      const processReturn = db.transaction(() => {
+        const item = db.prepare(`
+          SELECT * FROM sale_items WHERE id=?
+        `).get(Number(b.saleItemId));
+
+        const previous = db.prepare(`
+          SELECT COALESCE(SUM(quantity),0) AS total
+          FROM returns WHERE sale_item_id=?
+        `).get(Number(b.saleItemId));
+
+        const quantity = Number(b.quantity);
+
+        if (!item || !Number.isInteger(quantity) ||
+            quantity < 1 ||
+            previous.total + quantity > item.quantity) {
+          throw new Error("Invalid return quantity");
+        }
+
+        const restocked = b.restock === true ? 1 : 0;
+        const amount = item.unit_price * quantity;
+        const cost = item.unit_cost * quantity;
+
+        const result = db.prepare(`
+          INSERT INTO returns
+          (sale_id, sale_item_id, product_id, quantity,
+           amount, cost_amount, restocked, reason)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(
+          item.sale_id,
+          item.id,
+          item.product_id,
+          quantity,
+          amount,
+          cost,
+          restocked,
+          b.reason || ""
+        );
+
+        if (restocked) {
+          db.prepare(`
+            UPDATE products
+            SET quantity=quantity+?
+            WHERE id=?
+          `).run(quantity, item.product_id);
+
+          db.prepare(`
+            INSERT INTO stock_movements
+            (product_id, type, quantity, description)
+            VALUES (?, 'return', ?, ?)
+          `).run(item.product_id, quantity, "Customer return");
+        }
+
+        return {
+          returnId: Number(result.lastInsertRowid),
+          amount
+        };
+      });
+
+      return send(res, 201, processReturn());
+    } catch (error) {
+      return send(res, 400, { error: error.message });
+    }
+  });
+}
   if (method === "POST" && p === "/api/expenses") {
     return getBody(req).then(b => {
       if (!b.description || !validNumber(b.amount) ||
