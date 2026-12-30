@@ -327,9 +327,14 @@ async function refresh() {
       loadSales(),
       loadExpenses()
     ]);
+  
   } catch (error) {
     showMessage("Cannot connect to EASYBIZ server");
   }
 }
 
 refresh();
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js")
+    .catch(error => console.error(error));
+}
