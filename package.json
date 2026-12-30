@@ -1,0 +1,13 @@
+{
+  "name": "easybiz",
+  "version": "1.0.0",
+  "description": "EASYBIZ Offline Business Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --experimental-sqlite server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {}
+}
