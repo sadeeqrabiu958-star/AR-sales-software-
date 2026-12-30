@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#142b42">
+
+  <title>EASYBIZ Business Management</title>
+
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div>
+      <h1>EASYBIZ</h1>
+      <p>Business Management System</p>
+    </div>
+
+    <span class="status">OFFLINE LAN</span>
+  </header>
+
+  <nav class="navigation">
+    <button data-page="dashboard">Dashboard</button>
+    <button data-page="inventory">Inventory</button>
+    <button data-page="pos">POS</button>
+    <button data-page="sales">Sales</button>
+    <button data-page="returns">Returns</button>
+    <button data-page="expenses">Expenses</button>
+    <button data-page="reports">Reports</button>
+  </nav>
+
+  <main>
+
+    <section id="dashboard" class="page active">
+      <h2>Dashboard</h2>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Total Products</h3>
+          <p id="totalProducts">0</p>
+        </article>
+
+        <article class="card">
+          <h3>Stock Value</h3>
+          <p id="stockValue">₦0</p>
+        </article>
+
+        <article class="card">
+          <h3>Today's Sales</h3>
+          <p id="todaySales">₦0</p>
+        </article>
+
+        <article class="card">
+          <h3>Today's Expenses</h3>
+          <p id="todayExpenses">₦0</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="inventory" class="page">
+      <h2>Inventory Management</h2>
+
+      <form id="productForm">
+        <input name="name" placeholder="Product name" required>
+        <input name="code" placeholder="Product code">
+        <input name="quantity" type="number"
+               min="0" placeholder="Quantity" required>
+        <input name="costPrice" type="number"
+               min="0" step="0.01"
+               placeholder="Buying price" required>
+        <input name="sellingPrice" type="number"
+               min="0" step="0.01"
+               placeholder="Selling price" required>
+
+        <button type="submit">Add Product</button>
+      </form>
+
+      <h3>Stock List</h3>
+
+      <div id="productList"></div>
+
+      <h3>Stock Adjustment</h3>
+
+      <form id="stockForm">
+        <select name="productId" id="stockProduct" required></select>
+
+        <select name="type">
+          <option value="increase">Increase Stock</option>
+          <option value="decrease">Decrease Stock</option>
+        </select>
+
+        <input name="quantity" type="number"
+               min="1" placeholder="Quantity" required>
+
+        <input name="description"
+               placeholder="Description">
+
+        <button type="submit">Update Stock</button>
+      </form>
+    </section>
+
+    <section id="pos" class="page">
+      <h2>Point of Sale</h2>
+
+      <div id="posProducts"></div>
+
+      <h3>Shopping Cart</h3>
+
+      <div id="cartList"></div>
+
+      <h3 id="cartTotal">Total: ₦0</h3>
+
+      <select id="paymentMethod">
+        <option value="cash">Cash</option>
+        <option value="transfer">Bank Transfer</option>
+      </select>
+
+      <button id="completeSale">Complete Sale</button>
+    </section>
+
+    <section id="sales" class="page">
+      <h2>Sales History</h2>
+      <div id="salesList"></div>
+    </section>
+
+    <section id="returns" class="page">
+      <h2>Product Returns</h2>
+
+      <p>Return management will be available after
+         connecting the returns API.</p>
+
+      <div id="returnsList"></div>
+    </section>
+
+    <section id="expenses" class="page">
+      <h2>Business Expenses</h2>
+
+      <form id="expenseForm">
+        <input name="description"
+               placeholder="Expense description" required>
+
+        <input name="amount" type="number"
+               min="0.01" step="0.01"
+               placeholder="Amount" required>
+
+        <button type="submit">Save Expense</button>
+      </form>
+
+      <div id="expensesList"></div>
+    </section>
+
+    <section id="reports" class="page">
+      <h2>Profit Analysis</h2>
+
+      <label>Start date</label>
+      <input type="date" id="reportStart">
+
+      <label>End date</label>
+      <input type="date" id="reportEnd">
+
+      <button id="generateReport">Generate Report</button>
+
+      <div id="reportResult"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    EASYBIZ © 2026 — Business Management
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
