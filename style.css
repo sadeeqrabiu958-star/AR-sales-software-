@@ -1,0 +1,214 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f4f8;
+  color: #142b42;
+}
+
+.topbar {
+  background: #142b42;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.topbar p {
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+
+.status {
+  background: #176b45;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.navigation {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+
+button {
+  background: #1764a0;
+  color: white;
+  border: none;
+  padding: 11px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #104c7a;
+}
+
+.navigation button {
+  white-space: nowrap;
+}
+
+main {
+  padding: 15px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(160px, 1fr)
+  );
+  gap: 12px;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 7px #0000000d;
+}
+
+.card h3 {
+  font-size: 14px;
+  color: #657386;
+}
+
+.card p {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+form {
+  background: white;
+  padding: 15px;
+  border-radius: 9px;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd4df;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+}
+
+.product-row,
+.sale-row,
+.expense-row {
+  background: white;
+  padding: 13px;
+  border-radius: 7px;
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.product-row button {
+  padding: 8px 10px;
+}
+
+.danger {
+  background: #c0392b;
+}
+
+.success {
+  background: #18804b;
+}
+
+#posProducts {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(130px, 1fr)
+  );
+  gap: 10px;
+}
+
+.pos-item {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.pos-item h3 {
+  font-size: 14px;
+}
+
+#cartTotal {
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+}
+
+#reportResult {
+  margin-top: 20px;
+}
+
+.report-card {
+  background: white;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media (max-width: 500px) {
+  .topbar {
+    padding: 15px;
+  }
+
+  main {
+    padding: 10px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card p {
+    font-size: 17px;
+  }
+}
