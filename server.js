@@ -258,7 +258,7 @@ if (method === "GET" && itemsMatch) {
 if (method === "POST" && p === "/api/returns") {
   return getBody(req).then(b => {
     try {
-      const processReturn = db.transaction(() => {
+      const processReturn = runTransaction(() => {
         const item = db.prepare(`
           SELECT * FROM sale_items WHERE id=?
         `).get(Number(b.saleItemId));
