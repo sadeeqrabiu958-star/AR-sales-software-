@@ -143,19 +143,132 @@ document.getElementById("stockForm")
 
 // POS
 
+
+// POS
+
 function renderPOS() {
+  const search = document.getElementById("posSearch");
+  const keyword = search.value.trim().toLowerCase();
+
+  const filteredProducts = products.filter(p =>
+    String(p.name || "").toLowerCase().includes(keyword) ||
+    String(p.code || "").toLowerCase().includes(keyword)
+  );
+
   document.getElementById("posProducts").innerHTML =
-    products.map(p => `
-      <div class="pos-item">
-        <h3>${escapeHTML(p.name)}</h3>
-        <p>${money(p.selling_price)}</p>
-        <p>Available: ${p.quantity}</p>
-        <button onclick="addToCart(${p.id})">
-          Add
-        </button>
-      </div>
-    `).join("");
+    filteredProducts.length
+      ? filteredProducts.map(p => `
+          <div class="pos-item">
+            <h3>${escapeHTML(p.name)}</h3>
+            <p>${money(p.selling_price)}</p>
+            <p>Available: ${p.quantity}</p>
+
+            <button
+              onclick="addToCart(${p.id})"
+              ${Number(p.quantity) < 1 ? "disabled" : ""}
+            >
+              Add
+            </button>
+          </div>
+        `).join("")
+      : "<p>No products found</p>";
 }
+
+document.getElementById("posSearch")
+  .addEventListener("input", renderPOS);
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+
+  if (!product || Number(product.quantity) < 1) {
+    return showMessage("Product unavailable");
+  }
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    if (existing.quantity >= Number(product.quantity)) {
+      return showMessage("Not enough stock");
+    }
+
+    existing.quantity++;
+  } else {
+    cart.push({
+      id,
+      name: product.name,
+      price: Number(product.selling_price),
+      quantity: 1
+    });
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  const list = document.getElementById("cartList");
+
+  list.innerHTML = cart.length
+    ? cart.map(item => `
+        <div class="cart-item">
+          <strong>${escapeHTML(item.name)}</strong>
+
+          <span>
+            ${money(item.price * item.quantity)}
+          </span>
+
+          <div class="cart-controls">
+            <button
+              onclick="changeCartQuantity(${item.id}, -1)"
+            >−</button>
+
+            <strong>${item.quantity}</strong>
+
+            <button
+              onclick="changeCartQuantity(${item.id}, 1)"
+            >+</button>
+
+            <button class="danger"
+              onclick="removeFromCart(${item.id})"
+            >Remove</button>
+          </div>
+        </div>
+      `).join("")
+    : "<p>Cart is empty</p>";
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
+  document.getElementById("cartTotal").textContent =
+    "Total: " + money(total);
+}
+
+function changeCartQuantity(id, change) {
+  const item = cart.find(item => item.id === id);
+  const product = products.find(p => p.id === id);
+
+  if (!item || !product) return;
+
+  const newQuantity = item.quantity + change;
+
+  if (newQuantity < 1) {
+    return removeFromCart(id);
+  }
+
+  if (newQuantity > Number(product.quantity)) {
+    return showMessage("Not enough stock");
+  }
+
+  item.quantity = newQuantity;
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  renderCart();
+}
+
 
 function addToCart(id) {
   const product = products.find(p => p.id === id);
