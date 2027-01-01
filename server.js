@@ -143,7 +143,7 @@ function route(req, res) {
         return send(res, 400, { error: "Invalid stock quantity" });
       }
 
-      const update = db.transaction(() => {
+      const update = runTransaction(() => {
         db.prepare(
           "UPDATE products SET quantity=quantity+? WHERE id=?"
         ).run(change, product.id);
@@ -174,7 +174,7 @@ function route(req, res) {
       }
 
       try {
-        const createSale = db.transaction(() => {
+        const createSale = runTransaction(() => {
           let total = 0;
           const items = [];
 
