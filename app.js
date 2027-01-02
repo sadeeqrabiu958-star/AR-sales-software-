@@ -264,12 +264,6 @@ function changeCartQuantity(id, change) {
   renderCart();
 }
 
-function removeFromCart(id) {
-  cart = cart.filter(item => item.id !== id);
-  renderCart();
-}
-
-
 function addToCart(id) {
   const product = products.find(p => p.id === id);
 
@@ -294,30 +288,6 @@ function addToCart(id) {
   }
 
   renderCart();
-}
-
-function renderCart() {
-  const list = document.getElementById("cartList");
-
-  list.innerHTML = cart.map(item => `
-    <div class="sale-row">
-      <span>${escapeHTML(item.name)}</span>
-
-      <span>${item.quantity} × ${money(item.price)}</span>
-
-      <button class="danger"
-        onclick="removeFromCart(${item.id})">
-        Remove
-      </button>
-    </div>
-  `).join("");
-
-  const total = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
-
-  document.getElementById("cartTotal").textContent =
-    "Total: " + money(total);
 }
 
 function removeFromCart(id) {
