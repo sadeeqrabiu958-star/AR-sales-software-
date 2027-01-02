@@ -264,32 +264,6 @@ function changeCartQuantity(id, change) {
   renderCart();
 }
 
-function addToCart(id) {
-  const product = products.find(p => p.id === id);
-
-  if (!product || product.quantity < 1) {
-    return showMessage("Product unavailable");
-  }
-
-  const existing = cart.find(item => item.id === id);
-
-  if (existing) {
-    if (existing.quantity >= product.quantity) {
-      return showMessage("Not enough stock");
-    }
-    existing.quantity++;
-  } else {
-    cart.push({
-      id,
-      name: product.name,
-      price: product.selling_price,
-      quantity: 1
-    });
-  }
-
-  renderCart();
-}
-
 function removeFromCart(id) {
   cart = cart.filter(item => item.id !== id);
   renderCart();
